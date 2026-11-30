@@ -435,14 +435,14 @@ void FireAllBullet()
 			bulletType = STRAIGHT_BULLET_TYPE_PLAYER_NORMAL;
 			fireData.life = PLAYER_NORMAL_SHOT_LIFE;
 			bulletSpeed = PLAYER_NORMAL_SHOT_SPEED+5;
-			g_PlayerData.bulletIntervalTimer = PLAYER_MACHINEGUN_INTERVAL;
+			g_PlayerData.bulletIntervalTimer = PLAYER_MACHINEGUN_INTERVAL+2;
 			break;
 
 		case SHOT_GUN:
 			bulletType = STRAIGHT_BULLET_TYPE_PLAYER_NORMAL;
-			fireData.life = PLAYER_NORMAL_SHOT_LIFE;
+			fireData.life = 25;
 			bulletSpeed = PLAYER_NORMAL_SHOT_SPEED+5;
-			g_PlayerData.bulletIntervalTimer = PLAYER_SHOTGUN_INTERVAL;
+			g_PlayerData.bulletIntervalTimer = PLAYER_SHOTGUN_INTERVAL+5;
 			break;
 
 		case NEWREVOLVER:
@@ -450,6 +450,13 @@ void FireAllBullet()
 			fireData.life = PLAYER_NORMAL_SHOT_LIFE;
 			bulletSpeed = PLAYER_NORMAL_SHOT_SPEED+5;
 			g_PlayerData.bulletIntervalTimer = PLAYER_NEW_SHOT_INTERVAL;
+			break;
+
+		case Close_Range:
+			bulletType = STRAIGHT_BULLET_TYPE_PLAYER_NORMAL;
+			fireData.life = 13;
+			bulletSpeed = PLAYER_NORMAL_SHOT_SPEED+10;
+			g_PlayerData.bulletIntervalTimer = 7;
 			break;
 
 		default:
@@ -468,4 +475,3 @@ void FireAllBullet()
 		FireBullet(BULLET_CATEGORY_STRAIGHT, bulletType, fireData, BULLET_COLLISION_TAG_PLAYER);
 	}
 }
-

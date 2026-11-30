@@ -32,6 +32,7 @@ void InitGun()
 	SpawnGun(400, 600, MACHINE_GUN);
 	SpawnGun(600, 600, SNIPER);
 	SpawnGun(700, 600, SHOT_GUN);
+	SpawnGun(800, 600, Close_Range);
 }
 
 void LoadGun()
@@ -41,6 +42,7 @@ void LoadGun()
 	g_GunRes.machinegunhandle = LoadGraph("Data/Wepon/MachineGun.png");
 	g_GunRes.sniperRiflehandle = LoadGraph("Data/Wepon/SniperRifle.png");
 	g_GunRes.shotgunhandle = LoadGraph("Data/Wepon/ShotGun.png");
+	g_GunRes.closeRangeHandle = LoadGraph("Data/Wepon/AssaultRifle.png");
 }
 
 void StartGun()
@@ -86,6 +88,9 @@ void DrawGun()
 		case SHOT_GUN:
 			handle = g_GunRes.shotgunhandle;
 			break;
+		case Close_Range:
+			handle = g_GunRes.closeRangeHandle;
+			break;
 		}
 		DrawRotaGraph
 		((int)(g_WorldGun[i].pos.x -camera.pos.x),
@@ -100,6 +105,7 @@ void FinGun()
 	DeleteGraph(g_GunRes.machinegunhandle);
 	DeleteGraph(g_GunRes.sniperRiflehandle);
 	DeleteGraph(g_GunRes.shotgunhandle);
+	DeleteGraph(g_GunRes.closeRangeHandle);
 
 }
 
@@ -198,6 +204,10 @@ void DrawEquipGun(VECTOR playerPos)
 	case SHOT_GUN:
 		handle = g_GunRes.shotgunhandle;
 		break;
+	case Close_Range:
+		handle = g_GunRes.closeRangeHandle;
+		break;
+
 
 	default:
 		return;

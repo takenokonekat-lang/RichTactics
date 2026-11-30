@@ -11,6 +11,7 @@ enum GunType
 	MACHINE_GUN,
 	SNIPER,
 	SHOT_GUN,
+	Close_Range,
 	GUN_NONE,
 	GUN_MAX
 };
@@ -34,6 +35,7 @@ struct GunResource
 	int machinegunhandle;
 	int sniperRiflehandle;
 	int shotgunhandle;
+	int closeRangeHandle;
 };
 
 void SpawnGun(float x, float y, GunType type);

@@ -73,6 +73,9 @@
     <Filter Include="Source\Wepon\Gun">
       <UniqueIdentifier>{37060a8c-af5b-477d-94e7-671b883d27bd}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Source\Energy">
+      <UniqueIdentifier>{d65ee163-9074-4304-9b08-ed3d9c3c3849}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Source\Main.cpp">
@@ -164,6 +167,15 @@
     </ClCompile>
     <ClCompile Include="Source\Bullet\Sniper.cpp">
       <Filter>Source\Wepon\Bullet</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Enemy\ChargeEnemy.cpp">
+      <Filter>Source\Enemy</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Enemy\ShotEnemy.cpp">
+      <Filter>Source\Enemy</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Energy\Energy.cpp">
+      <Filter>Source\Energy</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -268,6 +280,18 @@
     </ClInclude>
     <ClInclude Include="Source\Bullet\Sniper.h">
       <Filter>Source\Wepon\Bullet</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Enemy\ChargeEnemy.h">
+      <Filter>Source\Enemy</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Enemy\EnemyParameter.h">
+      <Filter>Source\Enemy</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Enemy\ShotEnemy.h">
+      <Filter>Source\Enemy</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Energy\Energy.h">
+      <Filter>Source\Energy</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>

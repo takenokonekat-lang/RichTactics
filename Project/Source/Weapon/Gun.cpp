@@ -175,6 +175,8 @@ void SetGun(GunType gunType)
 	g_GunData.gunType = gunType;
 }
 
+
+
 //¡‘•”õ‚µ‚Ä‚¢‚ée
 void DrawEquipGun(VECTOR playerPos)
 {

@@ -391,6 +391,64 @@ void CalcBoxDollision(PlayerData player, float& x, float& y, float& w, float& h)
 	h = player.boxCollision.height;
 }
 
+void FireShotGun()
+{
+	// プレイヤーの向いている角度
+	float baseAngle = AngleToRadian(g_PlayerData.angle);
+
+	// 5発の弾の角度
+	float shotAngles[5] =
+	{
+		-10.0f,
+		 -5.0f,
+		  0.0f,
+	   	  5.0f,
+		 10.0f
+	};
+
+	for (int i = 0; i < 5; i++)
+	{
+		// 発射角度を計算
+		float angle = baseAngle+ AngleToRadian(shotAngles[i]);
+
+		// 発射方向
+		VECTOR dir;
+		dir.x = cosf(angle);
+		dir.y = sinf(angle);
+
+		// 弾の発射情報
+		FireBulletData fireData = {};
+
+		fireData.active = true;
+		fireData.life = PLAYER_NORMAL_SHOT_LIFE;
+
+		// プレイヤーの中心から少し前に発射
+		fireData.pos.x =
+			g_PlayerData.body.pos.x
+			+ g_PlayerData.body.width / 2
+			+ dir.x * 30.0f;
+
+		fireData.pos.y =
+			g_PlayerData.body.pos.y
+			+ g_PlayerData.body.height / 2
+			+ dir.y * 30.0f;
+
+		// 弾速
+		fireData.move.x = dir.x * 8.0f;
+		fireData.move.y = dir.y * 8.0f;
+
+		// 武器ごとの設定
+		StraightBulletType bulletType{};
+		float bulletSpeed = PLAYER_NORMAL_SHOT_SPEED;
+
+		fireData.life = 50;
+		bulletSpeed = PLAYER_NORMAL_SHOT_SPEED + 5;
+
+		// 弾を発射
+		FireBullet(BULLET_CATEGORY_STRAIGHT, bulletType, fireData, BULLET_COLLISION_TAG_PLAYER);
+	}
+}
+
 void FireAllBullet()
 {
 	// 弾発射位置はちょっと前から
@@ -439,11 +497,10 @@ void FireAllBullet()
 			break;
 
 		case SHOT_GUN:
-			bulletType = STRAIGHT_BULLET_TYPE_PLAYER_NORMAL;
-			fireData.life = 25;
-			bulletSpeed = PLAYER_NORMAL_SHOT_SPEED+5;
-			g_PlayerData.bulletIntervalTimer = PLAYER_SHOTGUN_INTERVAL+5;
-			break;
+			// ショットガン専用の発射処理
+			g_PlayerData.bulletIntervalTimer = PLAYER_SHOTGUN_INTERVAL + 5;
+			FireShotGun();
+			return;
 
 		case NEWREVOLVER:
 			bulletType = STRAIGHT_BULLET_TYPE_PLAYER_NORMAL;
@@ -475,3 +532,4 @@ void FireAllBullet()
 		FireBullet(BULLET_CATEGORY_STRAIGHT, bulletType, fireData, BULLET_COLLISION_TAG_PLAYER);
 	}
 }
+

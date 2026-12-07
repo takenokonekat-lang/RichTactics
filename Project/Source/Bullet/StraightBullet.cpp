@@ -55,11 +55,11 @@ void LoadStraightBullet()
 
 	// カプの撃つ弾
 	handle = LoadGraph("Data/Bullet/KapuBullet.png");
-	g_BulletHandle[STRAIGHT_BULLET_TYPE_KAPU] = handle;
+	g_BulletHandle[STRAIGHT_BULLET_TYPE_SHOT] = handle;
 
 	// 画像からサイズを取得 画像は正方形が前提
 	GetGraphSize(handle, &width, &height);
-	g_BulletRadius[STRAIGHT_BULLET_TYPE_KAPU] = (float)width / 2.0f;
+	g_BulletRadius[STRAIGHT_BULLET_TYPE_SHOT] = (float)width / 2.0f;
 
 }
 

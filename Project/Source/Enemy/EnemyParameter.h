@@ -1,7 +1,6 @@
 #pragma once
 #include "DxLib.h"
-#include "ChargeEnemy.h"
-#include "ShotEnemy.h"
+#include "AllEnemy.h"
 
 enum EnemyType
 {
@@ -13,16 +12,28 @@ struct  EnemyParameter
 {
 };
 
-#define ENEMY_CHARGE_MAX		(100)	// ç≈ëÂèoåªêî
-#define ENEMY_CHARGE_RADIUS		(32.0f)	// îºåa
-#define ENEMY_CHARGE_WIDTH		(64.0f)	// â°ïù
-#define ENEMY_CHARGE_HEIGHT		(64.0f)	// ècïù
+#define ENEMY_ALL_MAX		(100)	// ç≈ëÂèoåªêî
+#define ENEMY_ALL_RADIUS		(32.0f)	// îºåa
+#define ENEMY_ALL_WIDTH		(64.0f)	// â°ïù
+#define ENEMY_ALL_HEIGHT		(64.0f)	// ècïù
 
-struct  EnemyChargeData
+struct  EnemyAllData
 {
 	VECTOR pos;
+	VECTOR move;
 	VECTOR dir;
+	int active;
+	int hp;
 	int handle;
-	int interval;
+	int bulletInterval;
 	float angle;
+};
+
+// ìGÇÃèoåªÉfÅ[É^
+struct EnemySpawnData
+{
+	EnemyType type;
+	int spawnTime;
+	VECTOR pos;
+	const EnemyParameter* param;
 };

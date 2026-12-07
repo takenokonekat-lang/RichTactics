@@ -151,9 +151,8 @@
     <ClCompile Include="Source\Collision\Collision.cpp" />
     <ClCompile Include="Source\Common\Common.cpp" />
     <ClCompile Include="Source\Effect\AnimationEffect.cpp" />
-    <ClCompile Include="Source\Enemy\ChargeEnemy.cpp" />
     <ClCompile Include="Source\Enemy\EnemyManager.cpp" />
-    <ClCompile Include="Source\Enemy\ShotEnemy.cpp" />
+    <ClCompile Include="Source\Enemy\AllEnemy.cpp" />
     <ClCompile Include="Source\Energy\Energy.cpp" />
     <ClCompile Include="Source\FPS\FPS.cpp" />
     <ClCompile Include="Source\Input\Input.cpp" />
@@ -189,10 +188,9 @@
     <ClInclude Include="Source\Common\Common.h" />
     <ClInclude Include="Source\Effect\AnimationEffect.h" />
     <ClInclude Include="Source\Effect\AnimationEffectParameter.h" />
-    <ClInclude Include="Source\Enemy\ChargeEnemy.h" />
     <ClInclude Include="Source\Enemy\EnemyManager.h" />
     <ClInclude Include="Source\Enemy\EnemyParameter.h" />
-    <ClInclude Include="Source\Enemy\ShotEnemy.h" />
+    <ClInclude Include="Source\Enemy\AllEnemy.h" />
     <ClInclude Include="Source\Energy\Energy.h" />
     <ClInclude Include="Source\FPS\FPS.h" />
     <ClInclude Include="Source\GameSetting\GameSetting.h" />

@@ -40,16 +40,32 @@ void SpawnEnemy(const EnemySpawnData* spawnData)
 	switch (spawnData->type)
 	{
 	case ENEMY_TYPE_SHOT:
-
-
-	default:
+		CreatAllEnemy(spawnData->pos, spawnData->param, spawnData->type);
+		break;
+	case ENEMY_TYPE_CHARGE:
+		CreatAllEnemy(spawnData->pos, spawnData->param, spawnData->type);
 		break;
 	}
 }
 
 void StepEnemySpawnSystem()
 {
+	// 配列サイズをその配列の型のサイズで割り算すると件数を算出できる
+	int spawnDataNum = sizeof(ENEMY_SPAWN_DATA) / sizeof(EnemySpawnData);
 
+	// 出現データをチェック
+	const EnemySpawnData* spawn = ENEMY_SPAWN_DATA;
+	for (int i = 0; i < spawnDataNum; i++, spawn++)
+	{
+		// タイマーが一致したら出現させる
+		if (spawn->spawnTime == g_EnemySpawnTimer)
+		{
+			SpawnEnemy(spawn);
+		}
+	}
+
+	// 出現タイマーを進める
+	g_EnemySpawnTimer++;
 }
 
 int GetEnemyDestroyNum(EnemyType type)

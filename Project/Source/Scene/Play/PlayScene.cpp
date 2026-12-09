@@ -3,6 +3,7 @@
 #include "../../Scene/SceneManager.h"
 #include "../../Bullet/BulletManager.h"
 #include "../../Enemy/EnemyManager.h"
+#include "../../Enemy/AllEnemy.h"
 #include "../../Sound/SoundManager.h"
 #include "../../Collision/Collision.h"
 #include "../../Effect/AnimationEffect.h"
@@ -20,6 +21,8 @@ void InitPlayScene()
 {
 	// プレイヤー初期化
 	InitPlayer();
+
+	InitEnemy();
 
 	// 弾を初期化
 	InitBullet();
@@ -39,6 +42,7 @@ void LoadPlayScene()
 	// プレイヤーロード
 	LoadPlayer();
 
+	LoadEnemy();
 
 	// 弾ロード
 	LoadBullet();
@@ -69,6 +73,8 @@ void StepPlayScene()
 	// プレイヤーステップ
 	StepPlayer();
 
+	StepEnemy();
+
 	// 弾ステップ
 	StepBullet();
 
@@ -79,6 +85,8 @@ void StepPlayScene()
 	StepUIImage();
 	StepUIText();
 
+	StepEnemySpawnSystem();
+
 	StepCamera();
 }
 
@@ -86,6 +94,8 @@ void UpdatePlayScene()
 {
 	// プレイヤー更新
 	UpdatePlayer();
+
+	UpdateEnemy();
 
 	// 弾更新
 	UpdateBullet();
@@ -111,6 +121,8 @@ void DrawPlayScene()
 	// プレイヤー描画
 	DrawPlayer();
 
+	DrawEnemy();
+
 	// エフェクト描画
 	DrawAnimationEffect();
 
@@ -129,6 +141,8 @@ void FinPlayScene()
 {
 	// プレイヤー終了
 	FinPlayer();
+
+	FinEnemy();
 
 	// 弾終了
 	FinBullet();

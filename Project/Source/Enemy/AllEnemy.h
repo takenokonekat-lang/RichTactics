@@ -8,3 +8,5 @@ void StepAllEnemy();
 void UpdateAllEnemy();
 void DrawAllEnemy();
 void FinAllEnemy();
+
+void CreatAllEnemy(VECTOR pos, const EnemyParameter* param, EnemyType type);

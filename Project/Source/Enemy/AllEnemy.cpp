@@ -19,31 +19,33 @@
 
 EnemyAllData g_AllEnemyData[ENEMY_ALL_MAX] = { 0 };
 
+int g_AllEnemyHandle = 0;
+int g_ShotEnemyHandle = 0;
+int g_ChargeEnemyHandle = 0;
+
 bool CheckFieldOfView(VECTOR targetPos, EnemyAllData* All);	// Ž‹–ì”»’è
 
 void InitAllEnemy()
 {
+	g_AllEnemyHandle = 0;
+
 	EnemyAllData* All = g_AllEnemyData;
 	for (int i = 0; i < ENEMY_ALL_MAX; i++, All++)
 	{
 		All->pos = VGet(0.0f, 0.0f, 0.0f);
 		All->move = VGet(0.0f, 0.0f, 0.0f);
-		All->active = 0;
+		All->active = false;
 		All->handle = 0;
 		All->bulletInterval = 0;
 		All->angle = 0.0f;
+		All->hp = 0;
 	}
 }
 
 void LoadAllEnemy()
 {
-	int handle = LoadGraph("Data/Enemy/SightMachine.png");
-
-	EnemyAllData* All = g_AllEnemyData;
-	for (int i = 0; i < ENEMY_ALL_MAX; i++, All++)
-	{
-		All->handle = handle;
-	}
+	g_ShotEnemyHandle = LoadGraph("Data/Enemy/SightMachine.png");
+	g_ChargeEnemyHandle = LoadGraph("Data/Enemy/Kapu.png");
 }
 
 void StartAllEnemy()
@@ -54,10 +56,11 @@ void StartAllEnemy()
 		//Ž€‚ñ‚Å‚¢‚½‚çˆ—‚µ‚È‚¢
 		if (!All->active)continue;
 
-		All->pos = VGet(500.0f, 600, 0.0f);
 		All->bulletInterval = ALL_ENEMY_BULLET_INTERVAL;
 		All->angle = 0.0f;
 	}
+
+	All->bulletInterval--;
 }
 
 void StepAllEnemy()
@@ -165,13 +168,13 @@ void FinAllEnemy()
 	}
 }
 
-void CreatAllEnemy(float pos,const EnemyParameter* param)
+void CreatAllEnemy(VECTOR pos, const EnemyParameter* param, EnemyType type)
 {
 	EnemyAllData* All = g_AllEnemyData;
 	for (int i = 0; i < ENEMY_ALL_MAX; i++, All++)
 	{
 		//–¢Žg—p‚Ì“G‚ð’T‚·
-		if(!All->active)
+		if (!All->active)
 		{
 			//¶‘¶ƒtƒ‰ƒO‚ð—§‚Ä‚é
 			All->active = true;
@@ -181,6 +184,13 @@ void CreatAllEnemy(float pos,const EnemyParameter* param)
 
 			// HP
 			All->hp = ALL_ENEMY_LIFE;
+
+			All->type = type;
+
+			if (type == ENEMY_TYPE_SHOT)
+			{
+				All->handle = g_ShotEnemyHandle;
+			}
 		}
 	}
 }

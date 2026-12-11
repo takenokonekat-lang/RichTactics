@@ -34,11 +34,14 @@ void InitAllEnemy()
 	{
 		All->pos = VGet(0.0f, 0.0f, 0.0f);
 		All->move = VGet(0.0f, 0.0f, 0.0f);
+		All->dir = VGet(0.0f, 0.0f, 0.0f);
 		All->active = false;
 		All->handle = 0;
 		All->bulletInterval = 0;
 		All->angle = 0.0f;
 		All->hp = 0;
+		All->type = ENEMY_TYPE_CHARGE;
+		All->type = ENEMY_TYPE_SHOT;
 	}
 }
 
@@ -152,6 +155,8 @@ void DrawAllEnemy()
 		//死んでいたら処理しない
 		if (!All->active)continue;
 
+		bool isTurn = false;
+
 		DrawRotaGraph((int)(All->pos.x - camera.pos.x), (int)(All->pos.y - camera.pos.y), 1.0, All->angle, All->handle, TRUE);
 	}
 }
@@ -165,33 +170,6 @@ void FinAllEnemy()
 		if (!All->active)continue;
 
 		DeleteGraph(All->handle);
-	}
-}
-
-void CreatAllEnemy(VECTOR pos, const EnemyParameter* param, EnemyType type)
-{
-	EnemyAllData* All = g_AllEnemyData;
-	for (int i = 0; i < ENEMY_ALL_MAX; i++, All++)
-	{
-		//未使用の敵を探す
-		if (!All->active)
-		{
-			//生存フラグを立てる
-			All->active = true;
-
-			//バレットタイマーを設定
-			All->bulletInterval = ALL_ENEMY_BULLET_INTERVAL;
-
-			// HP
-			All->hp = ALL_ENEMY_LIFE;
-
-			All->type = type;
-
-			if (type == ENEMY_TYPE_SHOT)
-			{
-				All->handle = g_ShotEnemyHandle;
-			}
-		}
 	}
 }
 
@@ -225,4 +203,47 @@ bool CheckFieldOfView(VECTOR targetPos, EnemyAllData* All)
 	}
 
 	return false;
+}
+
+void CreatAllEnemy(VECTOR pos, const EnemyParameter* param, EnemyType type)
+{
+	EnemyAllData* All = g_AllEnemyData;
+	for (int i = 0; i < ENEMY_ALL_MAX; i++, All++)
+	{
+		//未使用の敵を探す
+		if (!All->active)
+		{
+			//生存フラグを立てる
+			All->active = true;
+
+			// ★生成位置を設定
+			All->pos = pos;
+
+			// 初期移動方向
+			All->move = VGet(0.0f, 0.0f, 0.0f);
+
+			// 初期角度
+			All->angle = 0.0f;
+
+
+			//バレットタイマーを設定
+			All->bulletInterval = ALL_ENEMY_BULLET_INTERVAL;
+
+			// HP
+			All->hp = ALL_ENEMY_LIFE;
+
+			All->type = type;
+
+			if (type == ENEMY_TYPE_SHOT)
+			{
+				All->handle = g_ShotEnemyHandle;
+			}
+			else if (type == ENEMY_TYPE_CHARGE)
+			{
+				All->handle = g_ChargeEnemyHandle;
+			}
+
+			break;
+		}
+	}
 }

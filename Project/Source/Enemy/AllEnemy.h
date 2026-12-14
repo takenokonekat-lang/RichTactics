@@ -10,3 +10,9 @@ void DrawAllEnemy();
 void FinAllEnemy();
 
 void CreatAllEnemy(VECTOR pos, const EnemyParameter* param, EnemyType type);
+
+EnemyAllData* GetAllEnemy();
+
+void EnemyHitPlayer(int index);
+
+void EnemyHitPlayerBullet(int index);

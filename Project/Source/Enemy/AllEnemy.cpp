@@ -247,3 +247,20 @@ void CreatAllEnemy(VECTOR pos, const EnemyParameter* param, EnemyType type)
 		}
 	}
 }
+
+EnemyAllData* GetAllEnemy()
+{
+	return g_AllEnemyData;
+}
+
+void EnemyHitPlayer(int index)
+{
+	EnemyAllData* allEnemys = &g_AllEnemyData[index];
+}
+
+void EnemyHitPlayerBullet(int index)
+{
+	EnemyAllData* enemys = &g_AllEnemyData[index];
+
+	enemys->active = false;
+}

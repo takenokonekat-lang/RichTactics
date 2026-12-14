@@ -51,3 +51,7 @@ PlayerData GetPlayer();
 
 // リスポーン処理(リスポーンできなかったらfalseを返す)
 bool RespawnPlayer();
+
+// 当たり判定
+void PlayerHitEnemy();
+void PlayerHitEnemyBullet();

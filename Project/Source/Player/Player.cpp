@@ -21,6 +21,7 @@
 #define PLAYER_DEFAULT_POS_X		(400.0f)
 #define PLAYER_DEFAULT_POS_Y		(400.0f)
 #define PLAYER_MOVE_SPEED			(7.0f)
+#define PLAYER_HP					(10.0f)
 
 #define PLAYER_FOV_RANGE			(200.0f)
 #define PLAYER_VIEWING_ANGLE		(2.5f)
@@ -359,11 +360,14 @@ bool RespawnPlayer()
 
 void PlayerDead()
 {
-	// 死亡
-	g_PlayerData.active = false;
+	if (PLAYER_HP == 0)
+	{
+		// 死亡
+		g_PlayerData.active = false;
 
-	// リスポーン待機開始
-	g_PlayerData.respawnTimer = PLAYER_RESPAWN_WAIT;
+		// リスポーン待機開始
+		g_PlayerData.respawnTimer = PLAYER_RESPAWN_WAIT;
+	}
 }
 
 // 敵と衝突した

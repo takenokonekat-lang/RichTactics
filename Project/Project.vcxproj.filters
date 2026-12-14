@@ -156,18 +156,6 @@
     <ClCompile Include="Source\Weapon\Gun.cpp">
       <Filter>Source\Wepon\Gun</Filter>
     </ClCompile>
-    <ClCompile Include="Source\Bullet\machinegun.cpp">
-      <Filter>Source\Wepon\Bullet</Filter>
-    </ClCompile>
-    <ClCompile Include="Source\Bullet\NewBullet.cpp">
-      <Filter>Source\Wepon\Bullet</Filter>
-    </ClCompile>
-    <ClCompile Include="Source\Bullet\ShotGun.cpp">
-      <Filter>Source\Wepon\Bullet</Filter>
-    </ClCompile>
-    <ClCompile Include="Source\Bullet\Sniper.cpp">
-      <Filter>Source\Wepon\Bullet</Filter>
-    </ClCompile>
     <ClCompile Include="Source\Enemy\AllEnemy.cpp">
       <Filter>Source\Enemy</Filter>
     </ClCompile>
@@ -265,18 +253,6 @@
     </ClInclude>
     <ClInclude Include="Source\Weapon\Gun.h">
       <Filter>Source\Wepon\Gun</Filter>
-    </ClInclude>
-    <ClInclude Include="Source\Bullet\machinegun.h">
-      <Filter>Source\Wepon\Bullet</Filter>
-    </ClInclude>
-    <ClInclude Include="Source\Bullet\NewBullet.h">
-      <Filter>Source\Wepon\Bullet</Filter>
-    </ClInclude>
-    <ClInclude Include="Source\Bullet\ShotGun.h">
-      <Filter>Source\Wepon\Bullet</Filter>
-    </ClInclude>
-    <ClInclude Include="Source\Bullet\Sniper.h">
-      <Filter>Source\Wepon\Bullet</Filter>
     </ClInclude>
     <ClInclude Include="Source\Enemy\EnemyParameter.h">
       <Filter>Source\Enemy</Filter>

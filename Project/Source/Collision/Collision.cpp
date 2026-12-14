@@ -1,6 +1,8 @@
 #include "DxLib.h"
 #include "Collision.h"
 #include "../Player/Player.h"
+#include "../Enemy/AllEnemy.h"
+#include "../Enemy/EnemyParameter.h"
 #include "../Bullet/BulletParameter.h"
 #include "../Bullet/StraightBullet.h"
 #include <math.h>
@@ -120,9 +122,78 @@ bool CheckCircleCircle(float circleA_PosX, float circleA_PosY, float circleA_Rad
 	return false;
 }
 
-void CheckCollision()
+void CheckPlayerAllEnemy()
+{
+	PlayerData player = GetPlayer();
+	EnemyAllData* enemy = GetAllEnemy();
+
+	if (player.active && !player.invisible)
+	{
+		//プレイヤーの中心座標	
+		float playerCenterX = player.body.pos.x + ENEMY_ALL_WIDTH;
+		float playerCenterY = player.body.pos.y + ENEMY_ALL_HEIGHT;
+
+		for (int i = 0; i < ENEMY_ALL_MAX; i++, enemy++)
+		{
+			if (!enemy->active) continue;
+
+			//enemyの中心座標
+			float enemyCenterX = enemy->pos.x = ENEMY_ALL_WIDTH / 2;
+			float enemyCenterY = enemy->pos.y = ENEMY_ALL_HEIGHT / 2;
+
+			//円で当たり判定を作る
+			if (CheckCircleCircle(playerCenterX, playerCenterY, PLAYER_RADIUS,
+				enemyCenterX, enemyCenterY, ENEMY_ALL_RADIUS))
+			{
+				PlayerHitEnemy();
+				EnemyHitPlayer(i);
+			}
+		}
+	}
+}
+
+void CheckPlayerBulletEnemys()
+{
+	StraightBulletData* bullet = GetStraightBullet();
+	for (int i = 0; i < STRAIGHT_BULLET_MAX; i++, bullet++)
+	{
+		if (!bullet->active)continue;
+
+		//エネミーが打った弾とは判定しない
+		if (bullet->tag == BULLET_COLLISION_TAG_ENEMY)continue;
+
+		//弾の中心座標
+		float bulletCenterX = bullet->pos.x + bullet->width / 2;
+		float bulletCenterY = bullet->pos.y = bullet->height / 2;
+
+		EnemyAllData* enemys = GetAllEnemy();
+		for (int j = 0; j < ENEMY_ALL_MAX; j++, enemys++)
+		{
+			if (!enemys->active)continue;
+
+			float enemyCenterX=enemys->pos.x + ENEMY_ALL_WIDTH / 2;
+			float enemyCenterY = enemys->pos.y = ENEMY_ALL_HEIGHT / 2;
+
+			if (CheckCircleCircle(bulletCenterX, bulletCenterY, bullet->radius,
+				enemyCenterX, enemyCenterY, ENEMY_ALL_RADIUS));
+			{
+				StraightBulletHitEnemy(i);
+				EnemyHitPlayerBullet(j);
+			}
+		}
+	}
+}
+
+void CheckEnemyBulletPlayer()
 {
 
+}
+
+void CheckCollision()
+{
+	CheckPlayerAllEnemy();
+	CheckPlayerBulletEnemys();
+	CheckEnemyBulletPlayer();
 }
 
 

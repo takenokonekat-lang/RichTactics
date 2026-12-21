@@ -21,7 +21,7 @@
 #define PLAYER_DEFAULT_POS_X		(400.0f)
 #define PLAYER_DEFAULT_POS_Y		(400.0f)
 #define PLAYER_MOVE_SPEED			(7.0f)
-#define PLAYER_HP					(10.0f)
+#define PLAYER_HP					(100)
 
 #define PLAYER_FOV_RANGE			(200.0f)
 #define PLAYER_VIEWING_ANGLE		(2.5f)
@@ -59,6 +59,10 @@
 // リスポーンまでの待機時間
 #define PLAYER_RESPAWN_WAIT (180)
 
+//ヒット時の無敵時間
+//確認用　本実装の時に60ぐらいに
+#define PLAYER_HIT_INVISIBLE_TIME (60)
+
 // リスポーン時の無敵時間
 #define PLAYER_RESPAWN_INVISIBLE_TIME (180)
 
@@ -73,6 +77,7 @@ void CalcBoxDollision(PlayerData player, float& x, float& y, float& w, float& h)
 void InitPlayer()
 {
 	g_PlayerData.handle = 0;
+	g_PlayerData.life = 0;
 	g_PlayerData.body.move.x = 0.0f;
 	g_PlayerData.body.move.y = 0.0f;
 	g_PlayerData.body.width = 60.0f;
@@ -104,14 +109,17 @@ void StartPlayer()
 	g_PlayerData.body.width = PLAYER_WIDTH;
 	g_PlayerData.body.height = PLAYER_HEIGHT;
 
+	g_PlayerData.life = PLAYER_HP;
+
+	g_PlayerData.invisible = false;
+	g_PlayerData.invisibleTimer = 0;
+
 	g_PlayerData.guns[0] = REVOLVER;
 	g_PlayerData.gunCount = 1;
 	g_PlayerData.currentGun = 0;
 
 	g_PlayerData.GUNTYPE = REVOLVER;
 	SetGun(REVOLVER);
-
-	g_PlayerData.life = PLAYER_DEFAULT_LIFE;
 
 	// 矩形判定設定
 	g_PlayerData.boxCollision.pos.x = PLAYER_BOX_COLLISION_OFFSET_X;
@@ -139,6 +147,18 @@ void StepPlayer()
 	if (g_PlayerData.bulletIntervalTimer > 0)
 	{
 		g_PlayerData.bulletIntervalTimer--;
+	}
+
+	//無敵時間の管理
+	if (g_PlayerData.invisible)
+	{
+		g_PlayerData.invisibleTimer--;
+
+		if (g_PlayerData.invisibleTimer <= 0)
+		{
+			g_PlayerData.invisible = false;
+			g_PlayerData.invisibleTimer = 0;
+		}
 	}
 
 	//上入力
@@ -360,7 +380,7 @@ bool RespawnPlayer()
 
 void PlayerDead()
 {
-	if (PLAYER_HP == 0)
+	if (g_PlayerData.life <= 0)
 	{
 		// 死亡
 		g_PlayerData.active = false;
@@ -373,15 +393,35 @@ void PlayerDead()
 // 敵と衝突した
 void PlayerHitEnemy()
 {
-	// 衝突したら死亡
-	PlayerDead();
+	if (g_PlayerData.invisible)return;
+
+	//HPを1減らす
+	g_PlayerData.life--;
+
+	g_PlayerData.invisible = true;
+	g_PlayerData.invisibleTimer = PLAYER_HIT_INVISIBLE_TIME;
+
+	if (g_PlayerData.life <= 0)
+	{
+		PlayerDead();
+	}
 }
 
 // 敵の弾と衝突した
 void PlayerHitEnemyBullet()
 {
-	// 衝突したら死亡
-	PlayerDead();
+	if (g_PlayerData.invisible)return;
+
+	//HPを1減らす
+	g_PlayerData.life--;
+
+	g_PlayerData.invisible = true;
+	g_PlayerData.invisibleTimer = PLAYER_HIT_INVISIBLE_TIME;
+
+	if (g_PlayerData.life <= 0)
+	{
+		PlayerDead();
+	}
 }
 
 

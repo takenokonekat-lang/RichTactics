@@ -138,8 +138,8 @@ void CheckPlayerAllEnemy()
 			if (!enemy->active) continue;
 
 			//enemyの中心座標
-			float enemyCenterX = enemy->pos.x = ENEMY_ALL_WIDTH / 2;
-			float enemyCenterY = enemy->pos.y = ENEMY_ALL_HEIGHT / 2;
+			float enemyCenterX = enemy->pos.x + ENEMY_ALL_WIDTH / 2;
+			float enemyCenterY = enemy->pos.y + ENEMY_ALL_HEIGHT / 2;
 
 			//円で当たり判定を作る
 			if (CheckCircleCircle(playerCenterX, playerCenterY, PLAYER_RADIUS,
@@ -164,7 +164,7 @@ void CheckPlayerBulletEnemys()
 
 		//弾の中心座標
 		float bulletCenterX = bullet->pos.x + bullet->width / 2;
-		float bulletCenterY = bullet->pos.y = bullet->height / 2;
+		float bulletCenterY = bullet->pos.y + bullet->height / 2;
 
 		EnemyAllData* enemys = GetAllEnemy();
 		for (int j = 0; j < ENEMY_ALL_MAX; j++, enemys++)
@@ -172,10 +172,10 @@ void CheckPlayerBulletEnemys()
 			if (!enemys->active)continue;
 
 			float enemyCenterX=enemys->pos.x + ENEMY_ALL_WIDTH / 2;
-			float enemyCenterY = enemys->pos.y = ENEMY_ALL_HEIGHT / 2;
+			float enemyCenterY = enemys->pos.y + ENEMY_ALL_HEIGHT / 2;
 
 			if (CheckCircleCircle(bulletCenterX, bulletCenterY, bullet->radius,
-				enemyCenterX, enemyCenterY, ENEMY_ALL_RADIUS));
+				enemyCenterX, enemyCenterY, ENEMY_ALL_RADIUS))
 			{
 				StraightBulletHitEnemy(i);
 				EnemyHitPlayerBullet(j);
@@ -186,7 +186,33 @@ void CheckPlayerBulletEnemys()
 
 void CheckEnemyBulletPlayer()
 {
+	PlayerData player = GetPlayer();
 
+	if (!player.active || player.invisible)return;
+
+	StraightBulletData* bullet = GetStraightBullet();
+	for (int i = 0; i < STRAIGHT_BULLET_MAX; i++, bullet++)
+	{
+		// 未使用バレットは判定しない
+		if (!bullet->active) continue;
+
+		// プレイヤーが撃った弾とは判定しない
+		if (bullet->tag == BULLET_COLLISION_TAG_PLAYER) continue;
+
+		// 弾の中心座標
+		float bulletCenterX = bullet->pos.x + PLAYER_WIDTH / 2;
+		float bulletCenterY = bullet->pos.y + PLAYER_HEIGHT / 2;
+
+		float playerCenterX = player.body.pos.x + PLAYER_WIDTH / 2;
+		float playerCenterY = player.body.pos.y + PLAYER_HEIGHT / 2;
+
+		if (CheckCircleCircle(bulletCenterX, bulletCenterY, bullet->radius,
+			playerCenterX, playerCenterY, PLAYER_RADIUS))
+		{
+			StraightBulletHitPlayer(i);
+			PlayerHitEnemyBullet();
+		}
+	}
 }
 
 void CheckCollision()

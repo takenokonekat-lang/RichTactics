@@ -172,8 +172,16 @@ StraightBulletData* GetStraightBullet()
 
 void StraightBulletHitEnemy(int index)
 {
+	StraightBulletData* bullet = &g_StraightBulletData[index];
+
+	//Õ“Ë‚µ‚½‚çŽ€–S
+	bullet->active = false;
 }
 
 void StraightBulletHitPlayer(int index)
 {
+	StraightBulletData* bullet = &g_StraightBulletData[index];
+
+	//Õ“Ë‚µ‚½‚çŽ€–S
+	bullet->active = false;
 }

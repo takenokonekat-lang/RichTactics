@@ -4,6 +4,7 @@
 enum EnemyType
 {
 	ENEMY_TYPE_CHARGE,
+	ENEMY_TYPE_CHARGE2,
 	ENEMY_TYPE_SHOT,
 };
 
@@ -34,6 +35,11 @@ struct  EnemyAllData
 	int bulletInterval;
 	float angle;
 	EnemyType type;
+
+	// ChargeêÍóp
+	bool isCharging;
+	int chargeTimer;
+	int chargeCooldown;
 };
 
 //////////////////////////////////////////////
@@ -52,4 +58,6 @@ const EnemySpawnData ENEMY_SPAWN_DATA[] =
 	ENEMY_TYPE_SHOT,10,1600.0f,500.0f,0.0f,& ENEMY_PARAMETER[0],
 
 	ENEMY_TYPE_CHARGE,10,1600.0f,400.0f,0.0f,& ENEMY_PARAMETER[0],
+
+	ENEMY_TYPE_CHARGE2,10,1600.0f,300.0f,0.0f,& ENEMY_PARAMETER[0],
 };

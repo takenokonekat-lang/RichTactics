@@ -14,3 +14,4 @@ void StepEnemySpawnSystem();
 
 // 指定したエネミーの撃破数を返す
 int GetEnemyDestroyNum(EnemyType type);
+

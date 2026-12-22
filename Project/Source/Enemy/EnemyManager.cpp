@@ -45,6 +45,9 @@ void SpawnEnemy(const EnemySpawnData* spawnData)
 	case ENEMY_TYPE_CHARGE:
 		CreatAllEnemy(spawnData->pos, spawnData->param, spawnData->type);
 		break;
+	case ENEMY_TYPE_CHARGE2:
+		CreatAllEnemy(spawnData->pos, spawnData->param, spawnData->type);
+		break;
 	}
 }
 

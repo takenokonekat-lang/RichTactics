@@ -17,11 +17,18 @@
 #define ALL_ENEMY_VIEWING_ANGLE	(2.5f)
 #define ALL_ENEMY_FOV_RANGE		(800.0f)
 
+// Chargeの設定
+#define ALL_ENEMY_CHARGE_RANGE       (300.0f)
+#define ALL_ENEMY_CHARGE_SPEED       (8.0f)
+#define ALL_ENEMY_CHARGE_INTERVAL    (30)
+#define ALL_ENEMY_CHARGE_COOLTIME    (90)
+
 EnemyAllData g_AllEnemyData[ENEMY_ALL_MAX] = { 0 };
 
 int g_AllEnemyHandle = 0;
 int g_ShotEnemyHandle = 0;
 int g_ChargeEnemyHandle = 0;
+int g_ChargeEnemyHandle2 = 0;
 
 bool CheckFieldOfView(VECTOR targetPos, EnemyAllData* All);	// 視野判定
 
@@ -49,6 +56,7 @@ void LoadAllEnemy()
 {
 	g_ShotEnemyHandle = LoadGraph("Data/Enemy/SightMachine.png");
 	g_ChargeEnemyHandle = LoadGraph("Data/Enemy/Kapu.png");
+	g_ChargeEnemyHandle2 = LoadGraph("Data/Enemy/Kapu2.png");
 }
 
 void StartAllEnemy()
@@ -76,6 +84,109 @@ void StepAllEnemy()
 	{
 		//死んでいたら処理しない
 		if (!All->active)continue;
+
+		//Chargeの処理
+		if (All->type == ENEMY_TYPE_CHARGE)
+		{
+			if (!player.active)continue;
+
+			VECTOR playerPos = VGet(player.body.pos.x + PLAYER_WIDTH / 2,
+				player.body.pos.y + PLAYER_HEIGHT / 2, 0.0f);
+
+			VECTOR playerVec = VecCreate(All->pos, playerPos);
+
+			float distance = VecLong(playerVec);
+			// 突進中
+			if (All->isCharging)
+			{
+				// ロックした方向に直進
+				All->pos.x += All->dir.x * ALL_ENEMY_CHARGE_SPEED;
+				All->pos.y += All->dir.y * ALL_ENEMY_CHARGE_SPEED;
+
+				// 突進時間を減らす
+				All->chargeTimer--;
+
+				// 突進終了
+				if (All->chargeTimer <= 0)
+				{
+					All->isCharging = false;
+					All->chargeCooldown = ALL_ENEMY_CHARGE_INTERVAL;
+				}
+
+				continue;
+			}
+
+			// クールタイム中
+			if (All->chargeCooldown > 0)
+			{
+				All->chargeCooldown--;
+				continue;
+			}
+
+			// 一定範囲内にPlayerが入ったら突進開始
+			if (distance <= ALL_ENEMY_CHARGE_RANGE)
+			{
+				// Playerの方向を保存
+				All->dir = VecNormalize(playerVec);
+
+				// 画像の向き用に角度も更新
+				All->angle = atan2f(All->dir.y, All->dir.x);
+
+				// 突進開始
+				All->isCharging = true;
+				All->chargeTimer = ALL_ENEMY_CHARGE_INTERVAL;
+			}
+
+			continue;
+		}
+
+		//Charge2の処理
+		if (All->type == ENEMY_TYPE_CHARGE2)
+		{
+			if (!player.active)continue;
+
+			VECTOR playerPos = VGet(player.body.pos.x + PLAYER_WIDTH / 2,
+				player.body.pos.y + PLAYER_HEIGHT / 2, 0.0f);
+
+			VECTOR playerVec = VecCreate(All->pos, playerPos);
+
+			float distance = VecLong(playerVec);
+			// 突進中
+			if (All->isCharging)
+			{
+				// ロックした方向に直進
+				All->pos.x += All->dir.x * PLAYER_WIDTH;
+				All->pos.y += All->dir.y * PLAYER_HEIGHT;
+
+				continue;
+			}
+
+			// クールタイム中
+			if (All->chargeCooldown > 0)
+			{
+				All->chargeCooldown--;
+				continue;
+			}
+
+			// 一定範囲内にPlayerが入ったら突進開始
+			if (distance <= ALL_ENEMY_CHARGE_RANGE)
+			{
+				// Playerの方向を保存
+				All->dir = VecNormalize(playerVec);
+
+				// 画像の向き用に角度も更新
+				All->angle = atan2f(All->dir.y, All->dir.x);
+
+				// 突進開始
+				All->isCharging = true;
+				All->chargeTimer = ALL_ENEMY_CHARGE_INTERVAL;
+			}
+
+			// 突進時間を減らす
+			All->chargeTimer--;
+
+			continue;
+		}
 
 		// Shot以外はここでは処理しない
 		if (All->type != ENEMY_TYPE_SHOT) continue;
@@ -272,13 +383,21 @@ void CreatAllEnemy(VECTOR pos, const EnemyParameter* param, EnemyType type)
 
 			All->type = type;
 
+			All->isCharging = false;
+			All->chargeTimer = 0;
+			All->chargeCooldown = 0;
+
 			if (type == ENEMY_TYPE_SHOT)
 			{
 				All->handle = g_ShotEnemyHandle;
 			}
-			else if (type == ENEMY_TYPE_CHARGE)
+			if (type == ENEMY_TYPE_CHARGE)
 			{
 				All->handle = g_ChargeEnemyHandle;
+			}
+			if (type == ENEMY_TYPE_CHARGE2)
+			{
+				All->handle = g_ChargeEnemyHandle2;
 			}
 
 			break;

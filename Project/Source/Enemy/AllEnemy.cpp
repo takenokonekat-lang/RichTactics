@@ -20,6 +20,7 @@
 // Chargeの設定
 #define ALL_ENEMY_CHARGE_RANGE       (300.0f)
 #define ALL_ENEMY_CHARGE_SPEED       (8.0f)
+#define ALL_ENEMY_CHARGE2_SPEED      (4.0f)
 #define ALL_ENEMY_CHARGE_INTERVAL    (30)
 #define ALL_ENEMY_CHARGE_COOLTIME    (90)
 
@@ -145,45 +146,27 @@ void StepAllEnemy()
 		{
 			if (!player.active)continue;
 
+			// プレイヤーの中心座標
 			VECTOR playerPos = VGet(player.body.pos.x + PLAYER_WIDTH / 2,
 				player.body.pos.y + PLAYER_HEIGHT / 2, 0.0f);
 
+			// 敵からプレイヤーへの方向ベクトル
 			VECTOR playerVec = VecCreate(All->pos, playerPos);
 
 			float distance = VecLong(playerVec);
-			// 突進中
-			if (All->isCharging)
-			{
-				// ロックした方向に直進
-				All->pos.x += All->dir.x * PLAYER_WIDTH;
-				All->pos.y += All->dir.y * PLAYER_HEIGHT;
 
-				continue;
-			}
-
-			// クールタイム中
-			if (All->chargeCooldown > 0)
+			if (distance>1.0f)
 			{
-				All->chargeCooldown--;
-				continue;
-			}
-
-			// 一定範囲内にPlayerが入ったら突進開始
-			if (distance <= ALL_ENEMY_CHARGE_RANGE)
-			{
-				// Playerの方向を保存
+				// 方向ベクトルを正規化
 				All->dir = VecNormalize(playerVec);
 
-				// 画像の向き用に角度も更新
+				// プレイヤーに向かって移動
+				All->pos.x += All->dir.x * ALL_ENEMY_CHARGE2_SPEED;
+				All->pos.y += All->dir.y * ALL_ENEMY_CHARGE2_SPEED;
+
+				// 敵の向きを更新
 				All->angle = atan2f(All->dir.y, All->dir.x);
-
-				// 突進開始
-				All->isCharging = true;
-				All->chargeTimer = ALL_ENEMY_CHARGE_INTERVAL;
 			}
-
-			// 突進時間を減らす
-			All->chargeTimer--;
 
 			continue;
 		}

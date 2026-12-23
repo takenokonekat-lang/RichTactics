@@ -18,11 +18,15 @@
 #define ALL_ENEMY_FOV_RANGE		(800.0f)
 
 // Chargeの設定
-#define ALL_ENEMY_CHARGE_RANGE       (300.0f)
-#define ALL_ENEMY_CHARGE_SPEED       (8.0f)
-#define ALL_ENEMY_CHARGE2_SPEED      (4.0f)
-#define ALL_ENEMY_CHARGE_INTERVAL    (30)
-#define ALL_ENEMY_CHARGE_COOLTIME    (90)
+#define ALL_ENEMY_CHARGE_RANGE      (300.0f)
+#define ALL_ENEMY_CHARGE_SPEED      (8.0f)
+#define ALL_ENEMY_CHARGE2_SPEED     (4.0f)
+#define ALL_ENEMY_CHARGE_INTERVAL   (30)
+#define ALL_ENEMY_CHARGE_COOLTIME   (90)
+
+#define ENEMY_SHOOT_COUNT			(5)
+#define ENEMY_MOVE_TIME				(180)  //移動時間
+#define ENEMY_MOVE_SPEED			(2.5f)
 
 EnemyAllData g_AllEnemyData[ENEMY_ALL_MAX] = { 0 };
 
@@ -30,6 +34,9 @@ int g_AllEnemyHandle = 0;
 int g_ShotEnemyHandle = 0;
 int g_ChargeEnemyHandle = 0;
 int g_ChargeEnemyHandle2 = 0;
+int g_MachineEnemyHandle = 0;
+int g_SnipEnemyHandle = 0;
+int g_ShotGunHandle = 0;
 
 bool CheckFieldOfView(VECTOR targetPos, EnemyAllData* All);	// 視野判定
 
@@ -49,7 +56,11 @@ void InitAllEnemy()
 		All->angle = 0.0f;
 		All->hp = 0;
 		All->type = ENEMY_TYPE_CHARGE;
+		All->type = ENEMY_TYPE_CHARGE2;
 		All->type = ENEMY_TYPE_SHOT;
+		All->type = ENEMY_TYPE_SHOTGUN;
+		All->type = ENEMY_TYPE_SNIP;
+		All->type = ENEMY_TYPE_MACHINE;
 	}
 }
 
@@ -58,6 +69,9 @@ void LoadAllEnemy()
 	g_ShotEnemyHandle = LoadGraph("Data/Enemy/SightMachine.png");
 	g_ChargeEnemyHandle = LoadGraph("Data/Enemy/Kapu.png");
 	g_ChargeEnemyHandle2 = LoadGraph("Data/Enemy/Kapu2.png");
+	g_MachineEnemyHandle = LoadGraph("Data/Enemy/Flies.png");
+	g_SnipEnemyHandle = LoadGraph("Data/Enemy/Machine.png");
+	g_ShotGunHandle = LoadGraph("Data/Enemy/DragonFly.png");
 }
 
 void StartAllEnemy()
@@ -155,7 +169,7 @@ void StepAllEnemy()
 
 			float distance = VecLong(playerVec);
 
-			if (distance>1.0f)
+			if (distance > 1.0f)
 			{
 				// 方向ベクトルを正規化
 				All->dir = VecNormalize(playerVec);
@@ -174,6 +188,8 @@ void StepAllEnemy()
 		// Shot以外はここでは処理しない
 		if (All->type != ENEMY_TYPE_SHOT) continue;
 
+		if (!player.active)continue;
+
 		// プレイヤーの中心座標
 		VECTOR playerPos = VGet(
 			player.body.pos.x + PLAYER_WIDTH / 2,
@@ -187,8 +203,42 @@ void StepAllEnemy()
 		// プレイヤーまでの距離
 		float distance = VecLong(playerVec);
 
+		// プレイヤーがいなければ処理しない
+		if (!player.active) continue;
+
+		// 移動状態
+		if (All->actionState == ENEMY_STATE_MOVE)
+		{
+			if (distance > 1.0f)
+			{
+				// プレイヤーの方向を取得
+				All->dir = VecNormalize(playerVec);
+
+				// プレイヤーに向かって移動
+				All->pos.x += All->dir.x * ENEMY_MOVE_SPEED;
+				All->pos.y += All->dir.y * ENEMY_MOVE_SPEED;
+
+				// 敵の向きを更新
+				All->angle = atan2f(All->dir.y, All->dir.x);
+			}
+
+			// 移動時間を減らす
+			All->actionTimer--;
+
+			// 移動終了
+			if (All->actionTimer <= 0)
+			{
+				All->actionState = ENEMY_STATE_SHOOT;
+				All->bulletInterval = ALL_ENEMY_BULLET_INTERVAL;
+			}
+
+			continue;
+		}
+
+		// 射撃状態
+
 		// 射程範囲内ならプレイヤーの方向を向く
-		if (player.active && distance <= ALL_ENEMY_FOV_RANGE)
+		if (distance <= ALL_ENEMY_FOV_RANGE)
 		{
 			// プレイヤーがいる方向の角度
 			float targetAngle = atan2f(playerVec.y, playerVec.x);
@@ -240,28 +290,64 @@ void StepAllEnemy()
 			angleDiff += DX_TWO_PI_F;
 
 		// プレイヤーが射程内かつ、ほぼ正面を向いていたら発射
-		if (player.active &&
-			distance <= ALL_ENEMY_FOV_RANGE &&
+		if (distance <= ALL_ENEMY_FOV_RANGE &&
 			fabsf(angleDiff) <= 0.1f)
 		{
 			if (All->bulletInterval <= 0)
 			{
-				VECTOR bulletMove = VecScale(
-					All->dir,
-					ALL_ENEMY_BULLET_SPEED
-				);
+				{
+					float bulletSpeed = 0.0f;
+					int bulletInterval = 0;
+					StraightBulletType bulletType;
+
+					// 敵の武器に応じて設定を変更
+					switch (All->gunType)
+					{
+					case ENEMY_GUN_REVOLVER:
+						bulletSpeed = 5.0f;
+						bulletInterval = 30;
+						bulletType = STRAIGHT_BULLET_TYPE_ENEMY_REVOLVER;
+						break;
+
+					case ENEMY_GUN_MACHINE:
+						bulletSpeed = 7.0f;
+						bulletInterval = 6;
+						bulletType = STRAIGHT_BULLET_TYPE_ENEMY_MACHINE;
+						break;
+
+					case ENEMY_GUN_SNIP:
+						bulletSpeed = 15.0f;
+						bulletInterval = 60;
+						bulletType = STRAIGHT_BULLET_TYPE_ENEMY_SNIP;
+						break;
+
+					case ENEMY_GUN_SHOT:
+						bulletSpeed = 6.0f;
+						bulletInterval = 40;
+						bulletType = STRAIGHT_BULLET_TYPE_ENEMY_SHOT;
+						break;
+					}
+				}
+
+				VECTOR bulletMove = VecScale(All->dir,ALL_ENEMY_BULLET_SPEED);
 
 				FireBulletData fireData = { 0 };
 				fireData.life = ALL_ENEMY_BULLET_LIFE;
 				fireData.pos = All->pos;
 				fireData.move = bulletMove;
 
-				FireBullet(
-					BULLET_CATEGORY_STRAIGHT,
-					(int)STRAIGHT_BULLET_TYPE_SHOT,
-					fireData,
-					BULLET_COLLISION_TAG_ENEMY
-				);
+				FireBullet(BULLET_CATEGORY_STRAIGHT,(int)STRAIGHT_BULLET_TYPE_SHOT,fireData,BULLET_COLLISION_TAG_ENEMY);
+
+				// 射撃回数をカウント
+				All->shootCount++;
+
+				// 規定回数撃ったら移動開始
+				if (All->shootCount >= ENEMY_SHOOT_COUNT)
+				{
+					All->actionState = ENEMY_STATE_MOVE;
+					All->actionTimer = ENEMY_MOVE_TIME;
+					All->shootCount = 0;
+				}
 
 				All->bulletInterval = ALL_ENEMY_BULLET_INTERVAL;
 			}
@@ -337,7 +423,7 @@ bool CheckFieldOfView(VECTOR targetPos, EnemyAllData* All)
 	return false;
 }
 
-void CreatAllEnemy(VECTOR pos, const EnemyParameter* param, EnemyType type)
+void CreatAllEnemy(VECTOR pos, const EnemyParameter* param, EnemyType type,EnemyGunType gunType)
 {
 	EnemyAllData* All = g_AllEnemyData;
 	for (int i = 0; i < ENEMY_ALL_MAX; i++, All++)
@@ -357,6 +443,9 @@ void CreatAllEnemy(VECTOR pos, const EnemyParameter* param, EnemyType type)
 			// 初期角度
 			All->angle = 0.0f;
 
+			All->actionState = ENEMY_STATE_SHOOT;
+			All->actionTimer = 0;
+			All->shootCount = 0;
 
 			//バレットタイマーを設定
 			All->bulletInterval = ALL_ENEMY_BULLET_INTERVAL;
@@ -365,6 +454,7 @@ void CreatAllEnemy(VECTOR pos, const EnemyParameter* param, EnemyType type)
 			All->hp = ALL_ENEMY_LIFE;
 
 			All->type = type;
+			All->gunType = gunType;
 
 			All->isCharging = false;
 			All->chargeTimer = 0;
@@ -381,6 +471,18 @@ void CreatAllEnemy(VECTOR pos, const EnemyParameter* param, EnemyType type)
 			if (type == ENEMY_TYPE_CHARGE2)
 			{
 				All->handle = g_ChargeEnemyHandle2;
+			}
+			if (type == ENEMY_TYPE_MACHINE)
+			{
+				All->handle = g_MachineEnemyHandle;
+			}
+			if (type == ENEMY_TYPE_SNIP)
+			{
+				All->handle = g_SnipEnemyHandle;
+			}
+			if (type == ENEMY_TYPE_SHOTGUN)
+			{
+				All->handle = g_ShotGunHandle;
 			}
 
 			break;

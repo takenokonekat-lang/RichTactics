@@ -6,6 +6,24 @@ enum EnemyType
 	ENEMY_TYPE_CHARGE,
 	ENEMY_TYPE_CHARGE2,
 	ENEMY_TYPE_SHOT,
+	ENEMY_TYPE_MACHINE,
+	ENEMY_TYPE_SNIP,
+	ENEMY_TYPE_SHOTGUN,
+	ENEMY_TYPE_MAX,
+};
+
+enum EnemyGunType
+{
+	ENEMY_GUN_REVOLVER,
+	ENEMY_GUN_MACHINE,
+	ENEMY_GUN_SNIP,
+	ENEMY_GUN_SHOT,
+};
+
+enum EnemyAction
+{
+	ENEMY_STATE_SHOOT,
+	ENEMY_STATE_MOVE,
 };
 
 struct  EnemyParameter
@@ -35,6 +53,10 @@ struct  EnemyAllData
 	int bulletInterval;
 	float angle;
 	EnemyType type;
+	EnemyGunType gunType;
+	EnemyAction actionState;
+	int actionTimer;
+	int shootCount;
 
 	// ChargeêÍóp
 	bool isCharging;
@@ -48,6 +70,7 @@ struct  EnemyAllData
 struct EnemySpawnData
 {
 	EnemyType type;
+	EnemyGunType gunType;
 	int spawnTime;
 	VECTOR pos;
 	const EnemyParameter* param;
@@ -55,9 +78,15 @@ struct EnemySpawnData
 
 const EnemySpawnData ENEMY_SPAWN_DATA[] =
 {
-	ENEMY_TYPE_SHOT,10,1600.0f,500.0f,0.0f,& ENEMY_PARAMETER[0],
+	ENEMY_TYPE_SHOT, ENEMY_GUN_REVOLVER, 10, 1600.0f , 500.0f, 0.0f, & ENEMY_PARAMETER[0],
 
-	ENEMY_TYPE_CHARGE,10,1600.0f,400.0f,0.0f,& ENEMY_PARAMETER[0],
+	ENEMY_TYPE_CHARGE, ENEMY_GUN_REVOLVER, 10, 1600.0f, 400.0f, 0.0f, & ENEMY_PARAMETER[0],
 
-	ENEMY_TYPE_CHARGE2,10,1600.0f,300.0f,0.0f,& ENEMY_PARAMETER[0],
+	ENEMY_TYPE_CHARGE2, ENEMY_GUN_REVOLVER, 10, 1600.0f, 300.0f , 0.0f, & ENEMY_PARAMETER[0],
+
+	ENEMY_TYPE_MACHINE, ENEMY_GUN_MACHINE, 10, 1500.0f, 300.0f, 0.0f, & ENEMY_PARAMETER[0],
+
+	ENEMY_TYPE_SNIP, ENEMY_GUN_SNIP, 10, 1700.0f, 400.0f, 0.0f, & ENEMY_PARAMETER[0],
+
+	ENEMY_TYPE_SHOTGUN, ENEMY_GUN_SHOT, 10, 1500.0f, 600.0f, 0.0f, & ENEMY_PARAMETER[0],
 };

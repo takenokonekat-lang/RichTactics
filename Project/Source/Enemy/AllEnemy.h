@@ -9,7 +9,7 @@ void UpdateAllEnemy();
 void DrawAllEnemy();
 void FinAllEnemy();
 
-void CreatAllEnemy(VECTOR pos, const EnemyParameter* param, EnemyType type);
+void CreatAllEnemy(VECTOR pos, const EnemyParameter* param, EnemyType type, EnemyGunType gunType);
 
 EnemyAllData* GetAllEnemy();
 

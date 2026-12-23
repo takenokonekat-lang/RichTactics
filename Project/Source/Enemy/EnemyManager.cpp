@@ -40,13 +40,22 @@ void SpawnEnemy(const EnemySpawnData* spawnData)
 	switch (spawnData->type)
 	{
 	case ENEMY_TYPE_SHOT:
-		CreatAllEnemy(spawnData->pos, spawnData->param, spawnData->type);
+		CreatAllEnemy(spawnData->pos, spawnData->param, spawnData->type, spawnData->gunType);
 		break;
 	case ENEMY_TYPE_CHARGE:
-		CreatAllEnemy(spawnData->pos, spawnData->param, spawnData->type);
+		CreatAllEnemy(spawnData->pos, spawnData->param, spawnData->type, spawnData->gunType);
 		break;
 	case ENEMY_TYPE_CHARGE2:
-		CreatAllEnemy(spawnData->pos, spawnData->param, spawnData->type);
+		CreatAllEnemy(spawnData->pos, spawnData->param, spawnData->type, spawnData->gunType);
+		break;
+	case ENEMY_TYPE_MACHINE:
+		CreatAllEnemy(spawnData->pos, spawnData->param, spawnData->type, spawnData->gunType);
+		break;
+	case ENEMY_TYPE_SNIP:
+		CreatAllEnemy(spawnData->pos, spawnData->param, spawnData->type, spawnData->gunType);
+		break;
+	case ENEMY_TYPE_SHOTGUN:
+		CreatAllEnemy(spawnData->pos, spawnData->param, spawnData->type, spawnData->gunType);
 		break;
 	}
 }

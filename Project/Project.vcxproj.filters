@@ -19,9 +19,6 @@
     <Filter Include="Source\Collision">
       <UniqueIdentifier>{d7ccb616-ed59-43d2-9f65-7d1fbbe8e9fc}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Source\FPS">
-      <UniqueIdentifier>{3df301e1-16eb-4692-b16f-7b65cb9138cd}</UniqueIdentifier>
-    </Filter>
     <Filter Include="Source\BackGround">
       <UniqueIdentifier>{5484dd56-323d-4d93-b8fe-f0f22ff4ba06}</UniqueIdentifier>
     </Filter>
@@ -76,6 +73,9 @@
     <Filter Include="Source\Energy">
       <UniqueIdentifier>{d65ee163-9074-4304-9b08-ed3d9c3c3849}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Source\GameSetting\FPS">
+      <UniqueIdentifier>{3df301e1-16eb-4692-b16f-7b65cb9138cd}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Source\Main.cpp">
@@ -91,7 +91,7 @@
       <Filter>Source\Collision</Filter>
     </ClCompile>
     <ClCompile Include="Source\FPS\FPS.cpp">
-      <Filter>Source\FPS</Filter>
+      <Filter>Source\GameSetting\FPS</Filter>
     </ClCompile>
     <ClCompile Include="Source\BackGround\BackGround.cpp">
       <Filter>Source\BackGround</Filter>
@@ -177,7 +177,7 @@
       <Filter>Source\Collision</Filter>
     </ClInclude>
     <ClInclude Include="Source\FPS\FPS.h">
-      <Filter>Source\FPS</Filter>
+      <Filter>Source\GameSetting\FPS</Filter>
     </ClInclude>
     <ClInclude Include="Source\BackGround\BackGround.h">
       <Filter>Source\BackGround</Filter>

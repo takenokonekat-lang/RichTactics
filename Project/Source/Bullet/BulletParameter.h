@@ -27,8 +27,15 @@ enum StraightBulletType
 	STRAIGHT_BULLET_TYPE_PLAYER_MACHINE,	// マシンガンの弾
 	STRAIGHT_BULLET_TYPE_PLAYER_SNIP,		// スナイパーの弾
 	STRAIGHT_BULLET_TYPE_PLAYER_SHOT,		// ショットガンの弾
-	STRAIGHT_BULLET_TYPE_SHOT,				// カプが撃つ弾
-	STRAIGHT_BULLET_TYPE_MAX
+	STRAIGHT_BULLET_TYPE_MAX,
+
+	// 敵用
+	STRAIGHT_BULLET_TYPE_SHOT,           
+	STRAIGHT_BULLET_TYPE_ENEMY_REVOLVER,
+	STRAIGHT_BULLET_TYPE_ENEMY_MACHINE,
+	STRAIGHT_BULLET_TYPE_ENEMY_SNIP,
+	STRAIGHT_BULLET_TYPE_ENEMY_SHOT,
+
 };
 
 // 直線弾のデータ
@@ -44,8 +51,6 @@ struct StraightBulletData
 	bool active;
 	BulletCollisionTag tag;
 };
-
-
 
 // 発射に必要なデータ
 struct FireBulletData
